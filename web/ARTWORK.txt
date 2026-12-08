@@ -1,0 +1,19 @@
+《就差你了》桌角潮汐瓶互动演示
+网页插画来源与生成记录
+
+桌宠
+三款瓶子、三条小鱼、转身帧和瓶体轮廓来自本项目 v0.8.0 的 Resources 目录。网页使用 WebP 格式，并按原项目的分层方式绘制水面、鱼、水花和前后玻璃。
+
+武大校园壁纸
+网页文件为 assets/luojia.webp。
+原照为 Howchou 于 2018 年 12 月 17 日拍摄的 Wuhan University Sakura Castle 2。
+https://commons.wikimedia.org/wiki/File:Wuhan_University_Sakura_Castle_2.jpg
+原照片采用 CC BY 4.0 许可。https://creativecommons.org/licenses/by/4.0/
+将日景实拍作为输入，用内置 ImageGen 做夜景风格化和横向扩图，再转为 WebP。画面属于改编插画。
+
+游戏过场
+网页文件为 assets/match.webp。
+「锋线对决」为故事中的虚构游戏。场景使用内置 ImageGen 生成，比分、窗口和回合变化由网页绘制。
+
+图标
+通用线条图标使用 Lucide，许可和作者信息保留在 icons.js 中。模拟应用图标采用内联 SVG。应用名称仅用于说明规则如何分类。
