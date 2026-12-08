@@ -251,7 +251,7 @@ function go(step){
     case 'ending':S.play=true;S.playStart=S.time;drawClock(1428);showApp('match',true);break;
     case 'done':
       S.play=true;
-      $('#chapterEnd').innerHTML=`<div class="endcard"><div class="endlogo"><img src="assets/bottle.svg" alt=""> 桌角潮汐瓶</div><h2>专心地工作，<br>也安心地玩。</h2><p>小余交了论文，小鱼追起了泡泡。</p><div><button class="primary" data-act="explore">现在轮到你了 · 自由体验</button><button class="secondary" data-act="restart">重看故事</button></div></div>`;
+      $('#chapterEnd').innerHTML=`<div class="endcard"><div class="endlogo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmY2ZmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhY2ZmZTkiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzU3ZTVkNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE1OWNhNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0yMSAxMXY2Qy01IDMwIDggNjAgMzIgNjBzMzctMzAgMTEtNDN2LTYiIGZpbGw9InVybCgjYSkiIHN0cm9rZT0iI2VkZmVmYiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTEwLjUgMzNjOS02IDIzIDQgMzEgMHE3LTMgMTItMWM1IDMyLTQ2IDM2LTQzIDEiIGZpbGw9InVybCgjYikiLz48cmVjdCB4PSIxOCIgeT0iNSIgd2lkdGg9IjI4IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjYmNlZmU1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNNDggMzZxLTIgNiAxIDEyLTctMS05LTVjLTQgOC0xNyA2LTIwIDAtMS02IDEwLTEyIDIwLTRaIiBmaWxsPSIjZmY5OTQ2IiBzdHJva2U9IiNmOWY1ZDEiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iNDEiIHI9IjEuNyIgZmlsbD0iIzI2MzMzZCIvPjxwYXRoIGQ9Ik0xNiAzMXEwLTQgNi04IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE5IiBjeT0iMzUiIHI9IjEuOCIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=" alt=""> 桌角潮汐瓶</div><h2>专心地工作，<br>也安心地玩。</h2><p>小余交了论文，小鱼追起了泡泡。</p><div><button class="primary" data-act="explore">现在轮到你了 · 自由体验</button><button class="secondary" data-act="restart">重看故事</button></div></div>`;
       $('#chapterEnd').hidden=false;break
   }
   refreshUI();
@@ -445,4 +445,17 @@ window.addEventListener('resize',()=>{resetPos();win.style.removeProperty('--x')
 document.addEventListener('fullscreenchange',()=>$('#full').innerHTML=icon(document.fullscreenElement?'Minimize':'Maximize',16));
 new IntersectionObserver(entries=>{for(const e of entries){sceneLive=e.isIntersecting&&e.intersectionRatio>.25}},{threshold:[0,.25]}).observe(desk);
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon,el.classList.contains('topicon')?16:18));
-makeDock();go('intro');requestAnimationFrame(frame);
+function startDesktop(){
+  makeDock();go('intro');
+  petFrame($('#petCanvas'),firstLook,S.water,0,false,petMotion);
+  $('#startup').remove();
+  requestAnimationFrame(frame);
+  upgrade('luojia');
+  upgrade('match')
+}
+function showRetry(){
+  $('#startupText').textContent='桌面还没准备好，请重新加载。';
+  $('#retryStartup').hidden=false
+}
+const documentReady=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+Promise.all([imagesReady,documentReady]).then(startDesktop).catch(showRetry);

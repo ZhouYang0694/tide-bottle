@@ -3,18 +3,46 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const ease=v=>(v=clamp(v),v*v*(3-2*v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const art={}, shapePaths={};
-function loadArt(key,path){
-  const img=new Image();img.src=path||'assets/'+key+'.webp';art[key]=img;
-  return img.decode().catch(()=>{});
-}
 const choices={T001:'圆肩瓶',T006:'方肩瓶',T010:'圆底瓶',F01:'云朵河豚',F02:'猫爪花金',F08:'布丁小鳐'};
 const bottles=Object.keys(GLASS),fishes=['F01','F02','F08'];
-const imagesReady=Promise.all([...bottles.flatMap(k=>['-back','-front'].map(a=>loadArt(k+a))),...fishes.flatMap(k=>[loadArt(k),loadArt(k+'-turn')])]);
+const canDraw=i=>i?.complete&&i.naturalWidth>0;
+const embedded=JSON.parse(document.getElementById('pet-previews').textContent);
+function fullImage(key){return 'assets/'+key+'.webp'}
+function imageReady(img){
+  if(img.decode)return img.decode().catch(error=>{if(!canDraw(img))throw error});
+  return new Promise((resolve,reject)=>{if(canDraw(img))resolve();else{img.onload=resolve;img.onerror=reject}})
+}
+// Keep the current drawable frame until its higher-resolution replacement is decoded.
+// The three fish and all glass layers are part of the HTML, even on a cold, slow connection.
+const imagesReady=Promise.all(Object.entries(embedded).map(async ([key,src])=>{
+  const img=art[key]=new Image();img.src=src;
+  try{await imageReady(img)}catch{img.src=fullImage(key);await imageReady(img)}
+}));
+const requested=new Set();
+function upgrade(key){
+  if(requested.has(key)||key==='custom'||key==='custom-turn')return;
+  requested.add(key);
+  const img=new Image();
+  img.fetchPriority=key==='luojia'?'high':key==='match'?'auto':'low';
+  img.src=fullImage(key);
+  imageReady(img).then(()=>{
+    if(key==='luojia'||key==='match'){
+      document.documentElement.style.setProperty('--scene-'+key,'url("'+img.src+'")')
+    }else art[key]=img;
+  }).catch(()=>{
+    // A failed enhancement must never replace the embedded layers or stop the story.
+    if(!navigator.onLine)window.addEventListener('online',()=>{requested.delete(key);upgrade(key)},{once:true})
+  })
+}
+function upgradeLook(glass,fish){
+  upgrade(glass+'-back');upgrade(glass+'-front');upgrade(fish);
+  if(!reduce.matches)upgrade(fish+'-turn')
+}
+
 for(const [key,d] of Object.entries(GLASS)){
   const p=new Path2D();d.cavity.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();
   shapePaths[key]=p;
 }
-const canDraw=i=>i?.complete&&i.naturalWidth;
 const petMotion={last:1,jump:-100,overflow:-100,mark:-1,flash:-100,drops:[],landed:true};
 function resetMotion(height){
   Object.assign(petMotion,{last:height,jump:-100,overflow:-100,mark:-1,flash:-100,drops:[],landed:true});
@@ -75,6 +103,7 @@ function drawFish(c,key,x,y,w,h,flip,turn,tilt){
 function petFrame(canvas,look,height,now,play=false,m=null){
   const key=look.glass,fish=look.fish,back=art[key+'-back'],front=art[key+'-front'],img=art[fish];
   if(!canDraw(back)||!canDraw(front)||!canDraw(img))return;
+  upgradeLook(key,fish);
   const ctx=canvas.getContext('2d'),c=ctx,still=reduce.matches,t=still?2:now;
   c.setTransform(canvas.width/320,0,0,canvas.height/395,0,0);
   c.clearRect(0,0,320,395);c.translate(0,78);c.lineCap='round';
