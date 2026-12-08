@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#162f68">
+  <meta name="description" content="小余的论文还差最后一段，室友也正好三缺一。在武汉大学的这个夜晚，试试用一条小鱼找回专注。">
+  <title>就差你了 · 桌角潮汐瓶</title>
+  <link rel="icon" href="assets/bottle.svg">
+  <link rel="preload" as="image" href="assets/luojia.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="desk" class="desk" aria-label="小余的模拟桌面" data-mode="story" data-step="intro">
+    <div id="petals" aria-hidden="true"></div>
+    <header class="menubar">
+      <button class="brand" data-act="about"><img src="assets/bottle.svg" alt="">桌角潮汐瓶</button>
+      <span class="divider"></span>
+      <nav aria-label="体验模式">
+        <button data-act="story" id="storyTab" aria-pressed="true">互动故事</button>
+        <button data-act="free" id="freeTab" aria-pressed="false">自由体验</button>
+        <button data-act="about" class="aboutBtn">作品介绍</button>
+      </nav>
+      <div class="status">
+        <button data-act="restart" class="topicon" aria-label="重新开始故事" title="重新开始故事" data-icon="RotateCcw"></button>
+        <button data-act="settings" class="topicon" aria-label="打开潮汐瓶设置" title="潮汐瓶设置" data-icon="Settings"></button>
+        <span class="divider"></span>
+        <span class="systemIcons" aria-hidden="true"><i data-icon="Wifi"></i><svg width="26" height="16" viewBox="0 0 26 16"><rect x="1" y="2.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="4.5" width="15.5" height="7" rx="1" fill="currentColor"/><path d="M24 6q3 2 0 4" fill="currentColor"/></svg></span>
+        <time id="clock">22:47</time>
+        <button data-act="full" id="full" class="topicon" aria-label="切换全屏" title="切换全屏" data-icon="Maximize"></button>
+      </div>
+    </header>
+    <div id="workspace">
+      <div id="window" class="window" aria-label="模拟应用窗口"></div>
+      <div id="notices" aria-live="polite"></div>
+      <div id="pet" class="pet">
+        <button id="glass" aria-label="桌角潮汐瓶，拖动可移动，点击查看设置" title="拖动换位置，轻点查看潮汐规则">
+          <canvas id="petCanvas" width="640" height="790"></canvas>
+        </button>
+        <button id="tideLabel" data-act="status" aria-label="查看当前潮汐规则"></button>
+      </div>
+      <button id="skip" hidden data-act="skip">跳过剧情 <i data-icon="ChevronsRight"></i></button>
+    </div>
+    <div id="tray">
+      <div id="dock" role="group" aria-label="模拟程序坞"></div>
+      <div id="journey" role="group" aria-label="故事进度"></div>
+      <div id="freebar" hidden></div>
+    </div>
+    <div id="hint" hidden role="status"></div>
+    <span class="sr" id="announce" aria-live="polite"></span>
+    <div id="chapterEnd" hidden></div>
+    <div id="layer" hidden></div>
+    <div id="toast" role="status" hidden></div>
+  </section>
+  <section id="about" aria-label="作品介绍">
+    <nav class="guideNav" aria-label="作品介绍章节">
+      <div class="guideInner">
+        <button class="toDesk" data-guide="desk" aria-label="返回模拟桌面"><i data-icon="ChevronUp"></i><span>返回桌面</span></button>
+        <div class="guideTabs">
+          <button data-guide="overview" aria-current="location">概览</button>
+          <button data-guide="tides">潮汐提醒</button>
+          <button data-guide="rules">黑白名单</button>
+          <button data-guide="timing">时间设置</button>
+          <button data-guide="aquarium">瓶子与鱼</button>
+        </div>
+      </div>
+    </nav>
+    <section id="overview" class="intro guideSection" aria-labelledby="overviewTitle">
+      <div class="guideInner">
+        <div class="aboutword">
+          <div class="kicker"><img src="assets/bottle.svg" alt="">桌角潮汐瓶 · macOS</div>
+          <h1 id="overviewTitle">专心地工作，<br>也安心地玩。</h1>
+          <p>桌角住着一条小鱼。写论文时，瓶里的水慢慢退去。视频看着看着，水位悄悄爬高。小鱼跃出瓶口时，下一步由你决定。</p>
+          <div class="links"><a class="download" href="https://github.com/ZhouYang0694/tide-bottle/releases/tag/v0.8.0" target="_blank" rel="noopener"><i data-icon="Download"></i>下载 Mac 版</a><a href="https://github.com/ZhouYang0694/tide-bottle" target="_blank" rel="noopener"><i data-icon="CodeXml"></i>GitHub 源码</a></div>
+          <small>v0.8.0 · macOS 13 及以上 · 支持 Apple 芯片和 Intel 芯片</small>
+        </div>
+        <div id="showcase" aria-label="三款玻璃瓶与三条小鱼"><canvas width="512" height="632"></canvas><canvas width="512" height="632"></canvas><canvas width="512" height="632"></canvas></div>
+      </div>
+    </section>
+    <section id="tides" class="guideSection" aria-labelledby="tidesTitle">
+      <div class="guideInner">
+        <div class="guideCopy">
+          <div class="kicker"><i data-icon="Waves"></i>潮汐提醒</div>
+          <h2 id="tidesTitle">再来一局？<br>小鱼先跳了出来。</h2>
+          <p>潮汐瓶会识别你正在用的应用。打开黑名单里的游戏，水位一路上涨。经过刻度时，刻度闪三下。涨到第三道，小鱼跃出瓶口。水满了，它还会一次次带起水花。</p>
+          <p>切回白名单里的 Word，水位慢慢回落，小鱼也安静下来。</p>
+          <div class="switchApps" role="group" aria-label="切换应用预览水位">
+            <button data-sample="match" aria-pressed="true"><span>锋线对决<small>黑名单 · 涨潮</small></span></button>
+            <button data-sample="word" aria-pressed="false"><span>Word<small>白名单 · 退潮</small></span></button>
+          </div>
+          <div class="tryTip"><i data-icon="MousePointerClick"></i>点上面的应用切换，看看瓶里的变化。</div>
+        </div>
+        <div class="tideArt">
+          <canvas id="sampleBottle" width="736" height="909" role="img" aria-label="随应用涨退潮的小鱼"></canvas>
+          <div class="sampleStatus"><i data-icon="Waves"></i><span id="sampleText" role="status">水位正在上升</span></div>
+          <button id="replayTide"><i data-icon="RotateCcw"></i>重看涨潮</button>
+        </div>
+      </div>
+    </section>
+    <section id="rules" class="guideSection" aria-labelledby="rulesTitle">
+      <div class="guideInner">
+        <div class="guideCopy">
+          <div class="kicker"><i data-icon="ListChecks"></i>工作模式与黑白名单</div>
+          <h2 id="rulesTitle">同一个浏览器，<br>查资料和追剧分开算。</h2>
+          <p>先切到目标窗口，点「识别后添加」，或手动编写规则。你可以选整个应用、单个窗口、标题关键词，或一个网站域名。</p>
+          <div class="examples" aria-label="网站域名分类示例">
+            <div><i data-icon="BookOpen"></i>武大图书馆<span>白名单 · 退潮</span></div>
+            <div><i data-icon="TvMinimal"></i>视频娱乐站<span>黑名单 · 涨潮</span></div>
+          </div>
+          <p>写作和开发可以各用一份名单。切换模式，水位接着走。没分类的应用默认保持水位，也可以设为涨潮或退潮。</p>
+          <button class="guideAction" data-settings-link="rules">在自由体验中编辑名单<i data-icon="ChevronRight"></i></button>
+        </div>
+        <figure class="realScreen">
+          <button data-zoom="rulesShot" aria-label="放大工作模式实机截图"><img id="rulesShot" src="assets/work-profiles-zh.webp" alt="Mac 版工作模式中的白名单、黑名单和其他窗口设置" loading="lazy"><i data-icon="ZoomIn"></i></button>
+          <figcaption>Mac 版实机界面 · 工作模式</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="timing" class="guideSection" aria-labelledby="timingTitle">
+      <div class="guideInner">
+        <div class="guideCopy">
+          <div class="kicker"><i data-icon="Timer"></i>潮汐与提醒</div>
+          <h2 id="timingTitle">过几分钟，<br>让小鱼叫你一声？</h2>
+          <p>按默认设置，从低潮涨到小鱼跃起要 8 分钟。回到工作后，每 2 分钟退一格。两段时间都能单独调，Mac 版可以精确到秒。</p>
+          <div class="timeInputs">
+            <label>低潮到第三道刻度<output id="riseValue" for="risePreview">8 分钟</output><input id="risePreview" type="range" min="1" max="30" value="8" aria-label="预览涨到第三道刻度的分钟数"></label>
+            <label>退一格用时<output id="ebbValue" for="ebbPreview">2 分钟</output><input id="ebbPreview" type="range" min="1" max="15" value="2" aria-label="预览退一格的分钟数"></label>
+          </div>
+          <div class="timeBottom"><span>只预览时间，不会改动故事。</span><button id="resetTimes"><i data-icon="RotateCcw"></i>恢复默认</button></div>
+          <button class="guideAction" data-settings-link="speed">在自由体验中调整计时<i data-icon="ChevronRight"></i></button>
+        </div>
+        <figure class="tideChart" aria-label="连续涨潮和恢复专注的用时预览">
+          <div class="chartHead"><i data-icon="Waves"></i>连续涨潮</div>
+          <div class="waterGraph">
+            <svg viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="seaTone" x1="0" x2="0" y1="0" y2="1">
+                  <stop stop-color="#68d8c4"/><stop offset="1" stop-color="#42bfbd" stop-opacity=".19"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 217 C48 209 68 182 108 182 S237 133 270 133 S388 81 432 81 S496 32 540 32 Q571 32 600 20 V240 H0Z" fill="url(#seaTone)"/>
+              <path d="M0 221 C48 207 69 186 108 186 S233 139 270 139 S393 85 432 85 S502 36 540 36 Q571 38 600 25" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+              <path d="M0 217 C48 209 68 182 108 182 S237 133 270 133 S388 81 432 81 S496 32 540 32 Q571 32 600 20" fill="none" stroke="#2aab9f" stroke-width="2.8"/>
+            </svg>
+            <img class="chartFish" src="assets/F02.webp" alt="" loading="lazy">
+            <div class="mark" style="--x:18%;--h:24.17%"><b id="time1">2 分钟</b><span>第一道</span></div>
+            <div class="mark" style="--x:45%;--h:44.58%"><b id="time2">5 分钟</b><span>第二道</span></div>
+            <div class="mark leap" style="--x:72%;--h:66.25%"><b id="time3">8 分钟</b><span>小鱼跃起</span></div>
+            <div class="mark" style="--x:90%;--h:86.67%"><b id="time4">10 分钟</b><span>满瓶</span></div>
+          </div>
+          <figcaption><i data-icon="BookOpen"></i><span>切回工作，从满瓶退到低潮需要 <strong id="drainTime">8 分钟</strong>。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="aquarium" class="guideSection" aria-labelledby="aquaTitle">
+      <div class="guideInner">
+        <div class="guideCopy">
+          <div class="kicker"><i data-icon="Fish"></i>瓶子与鱼</div>
+          <h2 id="aquaTitle">今天，谁陪你工作？</h2>
+          <p>挑一条鱼，再选个瓶子。你还可以在设置里导入自己的 PNG 或 WebP 鱼图，调整瓶身大小，把它拖到桌角。</p>
+          <div class="petPicker" role="group" aria-label="挑选小鱼"></div>
+          <div class="glassPicker" role="group" aria-label="挑选玻璃瓶"></div>
+          <p>休息时开启娱乐模式，窗口识别、计时和提醒一起暂停。小鱼去追泡泡，你也可以安心玩一会儿。</p>
+          <div class="aquaActions"><button class="guideAction" id="usePet">带它去自由体验<i data-icon="ChevronRight"></i></button><button class="guideAction" data-zoom="fishShot"><i data-icon="ZoomIn"></i>查看 Mac 版界面</button></div>
+          <img id="fishShot" src="assets/appearance-zh.webp" alt="Mac 版瓶子与鱼设置界面" loading="lazy" hidden>
+        </div>
+        <div class="petArt">
+          <div class="petHalo"><canvas id="chosenPet" width="704" height="869" role="img" aria-label="瓶子和鱼的搭配预览"></canvas></div>
+          <button id="bubbleToggle" aria-pressed="false"><i data-icon="Bubbles"></i><span>让小鱼追泡泡</span></button>
+        </div>
+      </div>
+    </section>
+    <div class="guideNotes">
+      <p class="privacy"><i data-icon="ShieldCheck"></i><span>网页只模拟桌面里的窗口，并加快潮汐变化。Mac 版在本机识别前台应用，读取窗口标题和网站需要另行授权。设置和水位保存在本机。</span></p>
+    </div>
+    <dialog id="screenDialog" aria-label="Mac 版实机界面"><button aria-label="关闭截图" id="closeScreen"><i data-icon="X"></i></button><img alt=""></dialog>
+    <p class="credit">壁纸取自 <a href="https://commons.wikimedia.org/wiki/File:Wuhan_University_Sakura_Castle_2.jpg" target="_blank" rel="noopener">Howchou 的武汉大学实拍</a>，依据 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授权进行夜景风格化与横幅扩展。故事人物、论文和应用场景为演示创作。</p>
+    <footer><span>桌角潮汐瓶　·　《就差你了》互动故事</span><div><button data-act="restart">重看故事</button><button data-act="free">返回自由体验</button></div></footer>
+  </section>
+</main>
+<noscript>请允许 JavaScript 运行以体验桌角潮汐瓶。</noscript>
+<script src="icons.js"></script>
+<script src="apps.js"></script>
+<script src="shapes.js"></script>
+<script src="pet.js"></script>
+<script src="main.js"></script>
+<script src="settings.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
